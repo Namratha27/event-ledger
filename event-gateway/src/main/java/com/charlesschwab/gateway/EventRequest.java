@@ -1,0 +1,40 @@
+package com.charlesschwab.gateway;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.Map;
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+
+public class EventRequest {
+    @NotBlank
+    private String eventId;
+    @NotBlank
+    private String accountId;
+    @NotNull
+    private EventType type;
+    @NotNull
+    @DecimalMin(value = "0.00", inclusive = false)
+    private BigDecimal amount;
+    @NotBlank
+    private String currency;
+    @NotNull
+    private Instant eventTimestamp;
+    private Map<String, Object> metadata;
+
+    public String getEventId() { return eventId; }
+    public void setEventId(String eventId) { this.eventId = eventId; }
+    public String getAccountId() { return accountId; }
+    public void setAccountId(String accountId) { this.accountId = accountId; }
+    public EventType getType() { return type; }
+    public void setType(EventType type) { this.type = type; }
+    public BigDecimal getAmount() { return amount; }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public String getCurrency() { return currency; }
+    public void setCurrency(String currency) { this.currency = currency; }
+    public Instant getEventTimestamp() { return eventTimestamp; }
+    public void setEventTimestamp(Instant eventTimestamp) { this.eventTimestamp = eventTimestamp; }
+    public Map<String, Object> getMetadata() { return metadata; }
+    public void setMetadata(Map<String, Object> metadata) { this.metadata = metadata; }
+}
